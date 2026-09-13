@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PawSync</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8f3;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #7b3f98;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            color: #5d3b70;
+            margin-bottom: 18px;
+        }
+
+        .setup {
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+        .setup p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 9px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            background: #7b3f98;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .scores {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .score {
+            flex: 1;
+            min-width: 220px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #f4eaff;
+            text-align: center;
+        }
+
+        .score h2 {
+            font-size: 35px;
+            margin: 10px;
+            color: #7b3f98;
+        }
+
+        .pet-name {
+            font-size: 30px;
+            color: #7b3f98;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            gap: 20px;
+        }
+
+        .completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .food-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .food-form button {
+            grid-column: span 2;
+        }
+
+        .food-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .empty {
+            color: #888;
+            padding: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                padding: 18px;
+            }
+
+            .food-form {
+                grid-template-columns: 1fr;
+            }
+
+            .food-form button {
+                grid-column: span 1;
+            }
+
+            .task {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🐾 PawSync</h1>
+
+    <p class="subtitle">
+        One Pet. One Family. One Care Score.
+    </p>
+
+
+    <!-- PET SETUP -->
+
+    <div id="setupSection" class="card setup">
+
+        <h2>🐾 Let's set up your pet</h2>
+
+        <p>
+            Tell PawSync about your pet. This information will be
+            securely saved for your family's shared care dashboard.
+        </p>
+
+
+        <div class="form-group">
+            <label>Pet's Name *</label>
+            <input
+                id="petNameInput"
+                placeholder="e.g. Bruno">
+        </div>
+
+
+        <div class="form-group">
+            <label>Species *</label>
+
+            <select id="speciesInput">
+                <option value="">Select species</option>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Gender</label>
+
+            <select id="genderInput">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Unknown">Prefer not to say</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Breed</label>
+
+            <input
+                id="breedInput"
+                placeholder="e.g. Labrador">
+        </div>
+
+
+        <div class="form-group">
+            <label>Age</label>
+
+            <input
+                id="ageInput"
+                placeholder="e.g. 3 years">
+        </div>
+
+
+        <div class="form-group">
+            <label>Weight (kg)</label>
+
+            <input
+                id="weightInput"
+                type="number"
+                step="0.1"
+                placeholder="e.g. 12.5">
+        </div>
+
+
+        <div class="form-group">
+            <label>Allergies / Dietary Restrictions</label>
+
+            <textarea
+                id="allergiesInput"
+                placeholder="Enter any known allergies or dietary restrictions"></textarea>
+        </div>
+
+
+        <div class="form-group">
+            <label>Medications</label>
+
+            <textarea
+                id="medicationsInput"
+                placeholder="Enter medications if applicable"></textarea>
+        </div>
+
+
+        <div class="form-group">
+            <label>Important Care Notes</label>
+
+            <textarea
+                id="notesInput"
+                placeholder="Anything the family should know about your pet"></textarea>
+        </div>
+
+
+        <button onclick="savePet()">
+            Save Pet Profile 🐾
+        </button>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <div id="dashboardSection" style="display:none;">
+
+
+        <!-- PET NAME ONLY -->
+
+        <div class="card">
+
+            <div class="pet-name" id="displayPetName"></div>
+
+        </div>
+
+
+        <!-- CARE SCORE -->
+
+        <div class="scores">
+
+            <div class="score">
+
+                ❤️ Care Score
+
+                <h2 id="careScore">
+                    0%
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARE TASKS -->
+
+        <div class="card">
+
+            <h2>📋 Today's Care Tasks</h2>
+
+            <div id="tasks"></div>
+
+        </div>
+
+        <!-- FAMILY -->
+
+        <div class="card">
+
+            <h2>👨‍👩‍👧 Our Family</h2>
+
+            <div class="food-form">
+
+                <input
+                    id="familyName"
+                    placeholder="Family member name">
+
+                <select id="familyRelationship">
+
+                    <option value="">Select relationship</option>
+                    <option value="Mom">Mom</option>
+                    <option value="Dad">Dad</option>
+                    <option value="Child">Child</option>
+                    <option value="Grandma">Grandma</option>
+                    <option value="Grandpa">Grandpa</option>
+                    <option value="Sibling">Sibling</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+                <button onclick="addFamilyMember()">
+                    + Add Family Member
+                </button>
+
+            </div>
+
+            <div id="familyMembers"></div>
+
+        </div>
+        <!-- FOOD -->
+
+        <div class="card">
+
+            <h2>🍖 What did your pet eat?</h2>
+
+            <div class="food-form">
+
+                <input
+                    id="foodName"
+                    placeholder="Food name">
+
+                <input
+                    id="amount"
+                    placeholder="Amount (optional)">
+
+                <button onclick="addFood()">
+                    Log Food 🍖
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD HISTORY -->
+
+        <div class="card">
+
+            <h2>🍽️ Today's Food</h2>
+
+            <div id="foods"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    PawSync 🐾 — Better care, together.
+</footer>
+
+
+<script>
+
+
+async function savePet() {
+
+    const name =
+        document.getElementById("petNameInput").value.trim();
+
+    const species =
+        document.getElementById("speciesInput").value;
+
+
+    if (!name || !species) {
+
+        alert(
+            "Please enter your pet's name and species. 🐾"
+        );
+
+        return;
+    }
+
+
+    const pet = {
+
+        name: name,
+
+        species: species,
+
+        gender:
+            document.getElementById("genderInput").value,
+
+        breed:
+            document.getElementById("breedInput").value,
+
+        age:
+            document.getElementById("ageInput").value,
+
+        weight:
+            document.getElementById("weightInput").value,
+
+        allergies:
+            document.getElementById("allergiesInput").value,
+
+        medications:
+            document.getElementById("medicationsInput").value,
+
+        care_notes:
+            document.getElementById("notesInput").value
+    };
+
+
+    const response = await fetch(
+        "/api/pet",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(pet)
+        }
+    );
+
+
+    const data = await response.json();
+
+
+    if (data.success) {
+
+        alert(
+            "Pet profile saved! 🐾❤️"
+        );
+
+        loadDashboard();
+
+    } else {
+
+        alert(data.message);
+
+    }
+
+}
+
+
+async function loadDashboard() {
+
+    const response =
+        await fetch("/api/dashboard");
+
+    const data =
+        await response.json();
+
+
+    if (!data.pet) {
+
+        document.getElementById(
+            "setupSection"
+        ).style.display = "block";
+
+        document.getElementById(
+            "dashboardSection"
+        ).style.display = "none";
+
+        return;
+    }
+
+
+    document.getElementById(
+        "setupSection"
+    ).style.display = "none";
+
+    document.getElementById(
+        "dashboardSection"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "displayPetName"
+    ).innerText =
+        "🐾 " + data.pet.name;
+
+
+    document.getElementById(
+        "careScore"
+    ).innerText =
+        data.care_score + "%";
+
+
+    // CARE TASKS
+
+    const tasksDiv =
+        document.getElementById("tasks");
+
+    tasksDiv.innerHTML = "";
+
+
+    data.tasks.forEach(task => {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "task";
+
+
+        if (task.completed) {
+
+            div.classList.add("completed");
+
+        }
+
+
+        let status;
+
+
+        if (task.completed) {
+
+            status =
+                "✅ Done by " +
+                task.completed_by +
+                " at " +
+                task.completed_at;
+
+        } else {
+
+            status =
+                "⏳ Pending";
+
+        }
+
+
+        div.innerHTML = `
+
+            <div>
+
+                <b>
+                    ${task.icon}
+                    ${task.name}
+                </b>
+
+                <br>
+
+                <small>
+                    Due: ${task.due_time}
+                </small>
+
+                <br>
+
+                <small>
+                    ${status}
+                </small>
+
+            </div>
+
+            <div>
+
+                ${
+                    task.completed
+
+                    ?
+
+                    `<button
+                        onclick="undoTask(${task.id})">
+                        Undo
+                    </button>`
+
+                    :
+
+                    `<button
+                        onclick="completeTask(${task.id})">
+                        Mark Done
+                    </button>`
+                }
+
+            </div>
+
+        `;
+
+
+        tasksDiv.appendChild(div);
+
+    });
+
+    // FAMILY MEMBERS
+
+    const familyDiv =
+        document.getElementById("familyMembers");
+
+    familyDiv.innerHTML = "";
+
+    if (data.family_members.length === 0) {
+
+        familyDiv.innerHTML =
+            `<p class="empty">
+                No family members added yet.
+            </p>`;
+
+    }
+
+    data.family_members.forEach(member => {
+
+        familyDiv.innerHTML += `
+
+            <div class="food-item">
+
+                <b>${member.name}</b>
+
+                <br>
+
+                <small>${member.relationship}</small>
+
+            </div>
+
+        `;
+
+    });
+    // FOOD HISTORY
+
+    const foodsDiv =
+        document.getElementById("foods");
+
+    foodsDiv.innerHTML = "";
+
+
+    if (data.foods.length === 0) {
+
+        foodsDiv.innerHTML =
+            `<p class="empty">
+                No food logged yet.
+            </p>`;
+
+    }
+
+
+    data.foods.forEach(food => {
+
+        foodsDiv.innerHTML += `
+
+            <div class="food-item">
+
+                <b>🍖 ${food.name}</b>
+
+                <br>
+
+                ${
+                    food.amount
+                    ? food.amount
+                    : "Amount not specified"
+                }
+
+                <br>
+
+                <small>
+                    Logged by ${food.logged_by}
+                    at ${food.meal_time}
+                </small>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+async function addFamilyMember() {
+
+    const name =
+        document.getElementById("familyName").value.trim();
+
+    const relationship =
+        document.getElementById("familyRelationship").value;
+
+
+    if (!name || !relationship) {
+
+        alert(
+            "Please enter the name and relationship. 👨‍👩‍👧"
+        );
+
+        return;
+    }
+
+
+    const response = await fetch(
+        "/api/family",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name: name,
+                relationship: relationship
+            })
+        }
+    );
+
+
+    const data = await response.json();
+
+
+    if (data.success) {
+
+        document.getElementById(
+            "familyName"
+        ).value = "";
+
+        document.getElementById(
+            "familyRelationship"
+        ).value = "";
+
+        loadDashboard();
+
+    } else {
+
+        alert(data.message);
+
+    }
+
+}
+async function completeTask(id) {
+
+    const member =
+        prompt(
+            "Who completed this task?"
+        );
+
+
+    if (!member) {
+
+        return;
+
+    }
+
+
+    await fetch(
+        `/api/tasks/${id}/complete`,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                member: member
+            })
+        }
+    );
+
+
+    loadDashboard();
+
+}
+
+
+async function undoTask(id) {
+
+    await fetch(
+        `/api/tasks/${id}/undo`,
+        {
+            method: "POST"
+        }
+    );
+
+
+    loadDashboard();
+
+}
+
+
+async function addFood() {
+
+    const member =
+        prompt(
+            "Who logged this food?"
+        );
+
+
+    if (!member) {
+
+        return;
+
+    }
+
+
+    const name =
+        document.getElementById(
+            "foodName"
+        ).value.trim();
+
+
+    const amount =
+        document.getElementById(
+            "amount"
+        ).value.trim();
+
+
+    if (!name) {
+
+        alert(
+            "Please enter the food name."
+        );
+
+        return;
+
+    }
+
+
+    await fetch(
+        "/api/food",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                name: name,
+
+                amount: amount,
+
+                logged_by: member
+
+            })
+        }
+    );
+
+
+    document.getElementById(
+        "foodName"
+    ).value = "";
+
+
+    document.getElementById(
+        "amount"
+    ).value = "";
+
+
+    loadDashboard();
+
+}
+
+
+loadDashboard();
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+pawsync.db
+__pycache__/
+*.pyc
+pawsync_old.db
